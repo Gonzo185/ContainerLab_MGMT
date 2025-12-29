@@ -1,0 +1,192 @@
+Building configuration...
+
+Current configuration : 4153 bytes
+!
+! Last configuration change at 23:02:46 UTC Fri Dec 26 2025 by admin
+!
+version 17.16
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R7
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition clab-mgmt
+ description clab-mgmt
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name lab
+ip cef
+login on-success log
+ipv6 unicast-routing
+ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+key chain EIGRP
+ key 1
+  key-string contlab
+!
+crypto pki trustpoint TP-self-signed-7
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-7
+ revocation-check none
+ rsakeypair TP-self-signed-7
+ hash sha512
+!
+crypto pki trustpoint TP-self-signed-6
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-6
+ revocation-check none
+ rsakeypair TP-self-signed-6
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-7
+ certificate self-signed 01
+  3082031E 30820206 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  28312630 24060355 04030C1D 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 37301E17 0D323531 31303631 36323835 335A170D 33353131 
+  30363136 32383533 5A302831 26302406 03550403 0C1D494F 532D5365 6C662D53 
+  69676E65 642D4365 72746966 69636174 652D3730 82012230 0D06092A 864886F7 
+  0D010101 05000382 010F0030 82010A02 82010100 9B0E8EC1 6257C92D 61D8C475 
+  091194DE 8224C664 4D366D64 3D8ABF45 03A9DEF8 D0FF3221 54BF8432 FF0913FF 
+  E8042F13 0B90F460 CF481EAD 703828CD E3AC2479 0B1CE7F7 4490DD1D 45386D81 
+  2F6A4B9F D67E44C1 D53E8EA7 2480197D CC5B1E76 0DF9A3BC 1B2B1512 873C7DE5 
+  92B88711 383F370F 7D8A815A 2353653A 73B14D21 4600DE9E 0CF41639 48B7AEB4 
+  E50E1051 27016E19 D21870A4 07C27111 5541FCEC 692046D7 CE36F21C BB92050A 
+  CB6C2E82 2A0A02D7 F6ACFC97 6BB9757B 3044F926 0ACA5A83 8877E81F 66A480A9 
+  57C4F748 2C79A0DB C2A33198 5279F828 9AA24B24 3E25E00F D0B24153 1EBA3E75 
+  825E7147 36B911B0 F320C3AE 5B46541F C1D77591 02030100 01A35330 51301D06 
+  03551D0E 04160414 241BE5AB EF0AA051 F91CF77D A0D14000 081FB1C1 301F0603 
+  551D2304 18301680 14241BE5 ABEF0AA0 51F91CF7 7DA0D140 00081FB1 C1300F06 
+  03551D13 0101FF04 05300301 01FF300D 06092A86 4886F70D 01010D05 00038201 
+  010071F6 A8166163 DEE8F0C1 AA063A90 21C0E313 10323E83 2167E874 90337F68 
+  8276A803 E00ED7A2 F299DCA0 0FEF5565 E18C5582 861CA471 76529560 2115AEBA 
+  7AC4C781 E6500EDC A754E401 9700B944 DC3665FD 4517DB1C 4ED3937A D3FD9BA1 
+  AEAD3445 C5325D5B F65C43E7 03EAF58A 2B0F2AF1 EFED4415 9690236A C101B53F 
+  391EEBB9 5436103D CD9CAA60 963E3508 BD874469 23C538C7 20BE8DFF D0449370 
+  7A523C12 DF190413 074E9B8F A067C68C 74342205 3BB6E7FB 7954B47E 61BAC0B4 
+  C7A3F158 C4ABCB50 29E7FCDD 2625F4F8 167688B3 EFC67E96 4E361237 5DC2AE2F 
+  73A23AD6 C364DF86 87684C26 C9A501F7 175DA33D 55498A5A 03EDFFD9 7067DD90 9FA8
+  	quit
+crypto pki certificate chain TP-self-signed-6
+!
+!
+memory free low-watermark processor 53768
+!
+!
+spanning-tree mode rapid-pvst
+!
+!
+username admin privilege 15 secret 9 $9$nqfdoR48M6AtPE$CwKMQbxEXw2cCTdFjXLko5VoatC0nEy.tlDXTqLKt0Y
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ description clab-mgmt
+ vrf forwarding clab-mgmt
+ ip address 172.20.20.104 255.255.255.0
+ ipv6 address 3FFF:172:20:20::54/64
+!
+interface Ethernet0/1
+ ip address 20.20.113.7 255.255.255.0
+!
+interface Ethernet0/2
+ ip address 20.20.34.7 255.255.255.0
+!
+interface Ethernet0/3
+ no ip address
+!
+!
+router eigrp INE
+ !
+ address-family ipv4 unicast autonomous-system 100
+  !
+  af-interface Ethernet0/1
+   authentication mode md5
+   authentication key-chain EIGRP
+  exit-af-interface
+  !
+  topology base
+  exit-af-topology
+  network 20.20.34.0 0.0.0.255
+  network 20.20.113.0 0.0.0.255
+ exit-address-family
+!
+ip forward-protocol nd
+ip forward-protocol udp
+!
+!
+ip http server
+ip http secure-server
+ip route vrf clab-mgmt 0.0.0.0 0.0.0.0 Ethernet0/0 172.20.20.1
+ip ssh bulk-mode 131072
+no logging btrace
+ipv6 route vrf clab-mgmt ::/0 Ethernet0/0 3FFF:172:20:20::1
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+!
+!
+!
+end

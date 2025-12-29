@@ -1,0 +1,182 @@
+Building configuration...
+
+Current configuration : 3856 bytes
+!
+! Last configuration change at 15:22:20 UTC Tue Dec 23 2025 by admin
+!
+version 17.16
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R10
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition clab-mgmt
+ description clab-mgmt
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name lab
+ip cef
+login on-success log
+ipv6 unicast-routing
+ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-2
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2
+ revocation-check none
+ rsakeypair TP-self-signed-2
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-2
+ certificate self-signed 01
+  3082031E 30820206 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  28312630 24060355 04030C1D 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32301E17 0D323531 31303631 37303634 365A170D 33353131 
+  30363137 30363436 5A302831 26302406 03550403 0C1D494F 532D5365 6C662D53 
+  69676E65 642D4365 72746966 69636174 652D3230 82012230 0D06092A 864886F7 
+  0D010101 05000382 010F0030 82010A02 82010100 862FBBF5 B16D5EA3 99403F93 
+  2FCC11C1 5592A83A B44A56E6 4D43BCA1 EB785D7D 1757CAA2 DF234A94 70E7A5A4 
+  FA79BEB5 BB3F59DD 1429FD8C F397B527 AD93EBF8 AE4D70A5 141AEEF6 9E4352F2 
+  88DA7DFC 17437230 67A365E6 966D543B 454C3B4C 93FE04E0 647D31D4 12281341 
+  F82AD16E 7DB5E18D CB8DAB9D 028FE772 D5576282 2260A392 2A255701 E0C739CF 
+  CCB02551 881095B9 9EBADF52 354839AE 50FAF4A4 4DD6FC48 E9AE6139 755C2882 
+  720F4D7B FE684D8D F0B3ED1A 2E982B7A 2C70FF34 3CC50109 8D207C72 576184FA 
+  6B30D600 7AF45E2E F380A87C 868557E5 CAC6DD84 055E79F6 62FF942C 6DDD4D2F 
+  178D1D7B 0B10B936 75A5D2C6 7E9120B3 C6E6A8CB 02030100 01A35330 51301D06 
+  03551D0E 04160414 9C0B136C E26C94CE 1DC6AD03 5DF0586E 58DC5550 301F0603 
+  551D2304 18301680 149C0B13 6CE26C94 CE1DC6AD 035DF058 6E58DC55 50300F06 
+  03551D13 0101FF04 05300301 01FF300D 06092A86 4886F70D 01010D05 00038201 
+  01001433 1A6B132A 1E4D34EB 9524B5B8 B51CFD69 AB1994B7 E814015E 11550F53 
+  4901DA52 F6A72713 703E9CC7 AB2544F0 92777425 461DFCA0 93849313 AF40AAD0 
+  4E7B66D2 B8BEAA6C FD6A8062 397E831E 300882D5 6A87F817 9F76EEE5 E396F6A2 
+  D51187DC 20B8B29A 29D013A0 891829C7 D0EB77DB 9F32C261 B1486D35 F9073D39 
+  E1081688 4B304FB7 41361B97 1F80CC92 07D8EF74 67333500 38449141 5609AC58 
+  13E4F0C3 3F30B527 67861D11 E6751DCB 9D779A7D 6EA465DA 7D88E345 7EC9436D 
+  B06F17AB 8A99EBDC 52A5866D E9785ECE 4752E03F 73A1FEB4 DD5E5EE8 A9218B4F 
+  722F44CE 080A78BE 976BC728 C788385A 3E75A897 78DF652B E6047C11 3F5C1813 5FE7
+  	quit
+!
+!
+memory free low-watermark processor 53768
+!
+!
+spanning-tree mode rapid-pvst
+!
+!
+username admin privilege 15 secret 9 $9$ufSrN.mI5D4IY.$QaoYaPVxbfme.0Jw8rsgLc4FvjU0bAi7yrKz6aH/RYs
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.10.10.10 255.255.255.255
+!
+interface Ethernet0/0
+ description clab-mgmt
+ vrf forwarding clab-mgmt
+ ip address 172.20.20.108 255.255.255.0
+ ipv6 address 3FFF:172:20:20::108/64
+!
+interface Ethernet0/1
+ no ip address
+!
+interface Ethernet0/2
+ ip address 192.168.100.10 255.255.255.0
+!
+interface Ethernet0/3
+ no ip address
+!
+!
+router eigrp CLAB
+ !
+ address-family ipv4 unicast autonomous-system 100
+  !
+  topology base
+  exit-af-topology
+  network 10.10.10.10 0.0.0.0
+  network 192.168.20.0
+  network 192.168.100.0
+ exit-address-family
+!
+!
+router eigrp CONTL
+!
+ip forward-protocol nd
+ip forward-protocol udp
+!
+!
+ip http server
+ip http secure-server
+ip route vrf clab-mgmt 0.0.0.0 0.0.0.0 Ethernet0/0 172.20.20.1
+ip ssh bulk-mode 131072
+no logging btrace
+ipv6 route vrf clab-mgmt ::/0 Ethernet0/0 3FFF:172:20:20::1
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+!
+!
+!
+end

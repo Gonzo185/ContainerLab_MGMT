@@ -5,6 +5,8 @@ from datetime import datetime
 import os
 import re
 
+# This is a comment to test out git diff
+
 #host = input("Please enter hostnam or IP address: ")
 user = "admin"
 password = "admin"
